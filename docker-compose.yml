@@ -1,0 +1,41 @@
+services:
+
+  # ── Backend API (port 9788) ──────────────────────────────
+  labeling-scheduler:
+    build: ./image-labeling-scheduler
+    image: labeling-scheduler
+    ports:
+      - "9788:80"
+    volumes:
+      # Change the left side to your actual dataset path on the host
+      - /home/simslab/Pictures/lntech_images:/dataset
+    restart: unless-stopped
+
+  # ── Frontend UI (port 9789) ──────────────────────────────
+  labeling-tool:
+    build: ./image-labeling-tool
+    image: labeling-tool
+    ports:
+      - "9789:80"
+    depends_on:
+      - labeling-scheduler
+    restart: unless-stopped
+
+  # ── ML Training & Inference (port 9790) ──────────────────
+  roi-object-counter:
+    build: ./roi-object-counter
+    image: roi-object-counter
+    ports:
+      - "9790:80"
+    volumes:
+      # Must be the same dataset mount as the scheduler
+      - /home/simslab/Pictures/lntech_images:/dataset
+    shm_size: '16gb'  # PyTorch data loader workers need shared memory
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
