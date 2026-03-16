@@ -1,0 +1,11 @@
+services:
+  labeling-tool:
+    # Build the Docker image from the Dockerfile in the current directory.
+    build: .
+    # Name the image that is built.
+    image: labeling-tool
+    ports:
+      # Map port 9789 on your local machine to port 80 inside the container.
+      - "9789:80"
+    # Restart the container automatically unless it was manually stopped.
+    restart: unless-stopped

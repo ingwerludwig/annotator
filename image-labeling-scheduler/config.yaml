@@ -1,0 +1,17 @@
+OVERLAP_PCT: 0.1
+DATASET_DIR: /dataset
+IMAGES_DIR: /dataset/images
+LABELS_DIR: /dataset/labels
+
+# Active learning settings
+# URL of the roi-object-counter service (Docker service name used as hostname)
+ROI_COUNTER_URL: http://roi-object-counter:80
+LOCAL_CROPS_PATH: configs/local-crops.txt
+PRETRAINED_WEIGHTS: yolov8m.pt
+TRAINING_EPOCHS: 50
+TRAINING_IMGSZ: 640
+
+## Use this when running locall without docker
+# DATASET_DIR: ./sample/additon-buckets
+# IMAGES_DIR: ./sample/additon-buckets/images
+# LABELS_DIR: ./sample/additon-buckets/labels

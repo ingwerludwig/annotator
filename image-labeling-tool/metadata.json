@@ -1,0 +1,5 @@
+{
+  "name": "AI Image Annotation Tool",
+  "description": "An intuitive web application for creating and managing bounding box annotations on images. Designed for AI and machine learning data labeling tasks, it features keyboard shortcuts for efficiency and batch processing capabilities.",
+  "requestFramePermissions": []
+}

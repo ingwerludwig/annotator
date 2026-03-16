@@ -1,0 +1,11 @@
+fastapi==0.116.1
+uvicorn==0.35.0
+pydantic>=2.0
+ultralytics>=8.0
+opencv-python-headless>=4.6
+numpy>=1.25
+pandas>=2.0
+PyYAML>=6.0
+albumentations>=2.0
+tqdm>=4.65
+matplotlib>=3.7

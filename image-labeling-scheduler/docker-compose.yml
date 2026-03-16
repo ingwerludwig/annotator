@@ -1,0 +1,15 @@
+services:
+  labeling-tool:
+    # Build the Docker image from the Dockerfile in the current directory.
+    build: .
+    # Name the image that is built.
+    image: labeling-scheduler
+    ports:
+      - "9788:80"
+
+    volumes:
+      # Change `/sample/additon-buckets/` to your actual data path
+      - "/media/NAS/LnTech:/app/dataset"
+
+    # Restart the container automatically unless it was manually stopped.
+    restart: unless-stopped
